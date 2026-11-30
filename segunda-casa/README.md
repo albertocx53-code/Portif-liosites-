@@ -23,7 +23,7 @@ O `index.html` é gerado a partir da pasta `src/`. Não edite o `index.html` à 
 ## Arquivos
 
 - `src/template.html`: estrutura, estilos (design system no topo do `<style>`) e scripts.
-- `src/build.py`: converte as fotos de `src/img/` para WebP, embute tudo e gera o `index.html` da raiz.
+- `src/build.py`: converte as fotos de `src/img/` para WebP, embute tudo e gera o `index.html` desta pasta.
 - `src/img/`: fotos originais (tiradas do Instagram da loja), logo e o traço vermelho.
 - `src/tests/qa.js`: 30 testes de ponta a ponta (Playwright + Chrome).
 
@@ -37,7 +37,7 @@ Tudo fica no começo do `<script>` em `src/template.html`:
   O site mostra "R$ 99,90" e soma o total da sacola quando todas as peças têm preço.
 - **Nova peça**: copie um item de `PRODUCTS`, coloque a foto em `src/img/` e adicione o nome em `PHOTOS` no `src/build.py`.
 
-## Gerar e testar
+## Gerar e testar (dentro da pasta `segunda-casa/`)
 
 ```bash
 python3 src/build.py                  # gera index.html
