@@ -1,9 +1,24 @@
-# Segunda Casa Skate Shop · site
+# Segunda Casa Skate Shop
 
-Site da Segunda Casa Skate Shop (Rua 24 de Outubro, 275, Centro, Caxias-MA).
+| Campo | Informação |
+| --- | --- |
+| Endereço | Rua 24 de Outubro, 275 · Centro · Caxias-MA |
+| Instagram | [@segundacasaskate](https://www.instagram.com/segundacasaskate/) |
+| WhatsApp | ainda não informado |
+| Site | `index.html` (arquivo único, fotos embutidas) |
+| Situação | Site pronto; faltam WhatsApp e preços |
 
-O site publicado é um HTML único (`index.html`, na raiz) com as fotos embutidas.
-Ele é gerado a partir da pasta `src/`. Não edite o `index.html` à mão: edite `src/template.html` e gere de novo.
+## Pendências
+
+- [ ] Número do WhatsApp da loja
+- [ ] Preço de cada uma das 6 peças
+- [ ] Grade real de tamanhos por peça (hoje P a GG em tudo e "Único" no boné)
+- [ ] Ok da @milalalima para usar a foto da collab
+- [ ] Horário de funcionamento
+
+## Como o site é feito
+
+O `index.html` é gerado a partir da pasta `src/`. Não edite o `index.html` à mão: edite `src/template.html` e gere de novo.
 
 ## Arquivos
 
