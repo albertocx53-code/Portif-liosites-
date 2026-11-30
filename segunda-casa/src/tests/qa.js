@@ -59,7 +59,8 @@ const STUBS = () => {
     const p = await page();
     assert(await p.$$eval('.card', (a) => a.length) === 6, 'esperado 6 peças');
     assert(await p.$$eval('.tile', (a) => a.length) === 2, 'esperado 2 blocos de chamada');
-    assert(await p.$$eval('.feed a', (a) => a.length) === 6, 'esperado 6 fotos no feed');
+    assert(!(await p.$('.feed, #insta')), 'o feed do Insta deveria ter saído (página mais curta)');
+    assert((await p.textContent('#result')) === '6 peças', 'contagem da arara errada');
     assert(p.__errors.length === 0, 'erros: ' + p.__errors.join(' | '));
     await close(p);
   });
@@ -84,11 +85,11 @@ const STUBS = () => {
         const W = innerWidth, out = [];
         document.querySelectorAll('body *').forEach((el) => {
           const cs = getComputedStyle(el);
-          if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || el.closest('.drawer,dialog,.toast,.hero-ph')) return;
+          if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || el.closest('.drawer,dialog,.toast,.hero-ph') || el.parentElement.closest('.bar')) return;
           const b = el.getBoundingClientRect();
           if (b.width && (b.right > W + 1 || b.left < -1)) out.push(el.className || el.tagName);
         });
-        const clipped = [...document.querySelectorAll('.ann ul,.btn,.tagline,.badge,.tile-btn,.link')].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.className);
+        const clipped = [...document.querySelectorAll('.ann ul,.btn,.tagline,.badge,.tile-btn,.link,.chip,.look-tag')].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.className);
         return { sw: document.documentElement.scrollWidth, W, out: out.slice(0, 5), clipped };
       });
       assert(r.sw <= r.W, 'scrollWidth ' + r.sw + ' > ' + r.W);
@@ -101,7 +102,7 @@ const STUBS = () => {
   // 4. tamanho rápido no card -> sacola + aviso com ação
   await test('separar pelo tamanho do card atualiza contador e mostra aviso', async () => {
     const p = await page();
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(2)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(2)');
     assert(await count(p) === 1, 'contador deveria ser 1');
     assert(await p.isVisible('#toast.is-on'), 'aviso não apareceu');
     assert((await p.textContent('#toastAct')) === 'Ver sacola', 'ação do aviso errada');
@@ -116,7 +117,7 @@ const STUBS = () => {
   // 5. quantidade, remover e desfazer
   await test('quantidade, remover e desfazer na sacola', async () => {
     const p = await page();
-    await p.click('[data-grid=pecas] .card:nth-child(3) .size');   // boné único
+    await p.click('.card[data-id="bone"] .size');   // boné único
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     assert(await p.isDisabled('[data-act=dec]'), '− deveria estar desativado com 1');
@@ -135,7 +136,7 @@ const STUBS = () => {
   // 6. persistência
   await test('sacola persiste após recarregar', async () => {
     const p = await page();
-    await p.click('[data-grid=kits] .card:nth-child(2) .size:nth-child(3)');
+    await p.click('.card[data-id="kit-anjos"] .size:nth-child(3)');
     await p.reload({ waitUntil: 'load' });
     assert(await count(p) === 1, 'perdeu a sacola');
     await close(p);
@@ -164,7 +165,7 @@ const STUBS = () => {
   // 9. modal: validação de tamanho, teclado, separar
   await test('modal exige tamanho, aceita setas e separa', async () => {
     const p = await page();
-    await p.click('[data-grid=kits] .card:nth-child(1) .card-name button');
+    await p.click('.card[data-id="conjunto-sh"] .card-name button');
     assert(await p.isVisible('#pd[open]'), 'modal não abriu');
     assert(await p.evaluate(() => document.documentElement.classList.contains('is-locked')), 'rolagem não travou com o modal');
     await p.click('#pdAdd');
@@ -184,13 +185,14 @@ const STUBS = () => {
   // 10. ESC fecha modal e sacola, foco volta
   await test('ESC fecha modal e sacola e devolve o foco', async () => {
     const p = await page();
-    await p.focus('[data-grid=kits] .card:nth-child(2) .card-name button');
+    await p.focus('.card[data-id="kit-anjos"] .card-name button');
     await p.keyboard.press('Enter');
     assert(await p.isVisible('#pd[open]'), 'Enter não abriu o modal');
     await p.keyboard.press('Escape');
     await p.waitForTimeout(100);
     assert(!(await p.isVisible('#pd[open]')), 'ESC não fechou o modal');
     assert(!(await p.evaluate(() => document.documentElement.classList.contains('is-locked'))), 'rolagem ficou travada');
+    assert((await p.evaluate(() => location.hash)) === '', 'link da peça ficou no endereço depois de fechar');
     await p.focus('[data-open-bag].iconbtn');
     await p.keyboard.press('Enter');
     await p.waitForTimeout(350);
@@ -204,8 +206,8 @@ const STUBS = () => {
   // 11-13. envio do pedido: sucesso, pop-up bloqueado, cópia negada
   await test('enviar pedido: abre o direct e copia a lista', async () => {
     const p = await page();
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
-    await p.click('[data-grid=pecas] .card:nth-child(3) .size');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
+    await p.click('.card[data-id="bone"] .size');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     await p.click('#bagSend');
@@ -219,7 +221,7 @@ const STUBS = () => {
   await test('enviar pedido com pop-up bloqueado mostra link para continuar', async () => {
     const p = await page();
     await p.evaluate(() => { window.__popupOK = false; });
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     await p.click('#bagSend');
@@ -231,7 +233,7 @@ const STUBS = () => {
   await test('enviar pedido sem permissão de cópia mostra a mensagem para copiar', async () => {
     const p = await page();
     await p.evaluate(() => { window.__clipOK = false; });
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     await p.click('#bagSend');
@@ -243,8 +245,8 @@ const STUBS = () => {
   // 14. esvaziar com confirmação e desfazer
   await test('esvaziar sacola pede confirmação e permite desfazer', async () => {
     const p = await page();
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
-    await p.click('[data-grid=kits] .card:nth-child(2) .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
+    await p.click('.card[data-id="kit-anjos"] .size:nth-child(1)');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     await p.click('#bagClear');
@@ -289,7 +291,7 @@ const STUBS = () => {
     const p = await page({ patch: [["whatsapp: '',", "whatsapp: '5500000000000',"]] });
     assert((await p.textContent('.ann [data-channel]')) === 'WhatsApp', 'texto do canal não mudou');
     assert(await p.evaluate(() => document.getElementById('fab').classList.contains('is-wa')), 'botão flutuante não virou WhatsApp');
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     await p.click('#bagSend');
@@ -303,10 +305,10 @@ const STUBS = () => {
     const patch = [["id: 'conjunto-sh', img: 'conjunto-sh', group: 'kits', badge: 'Kit completo', name: 'Conjunto Second House preto', sizes: SIZES, pr: null,",
                     "id: 'conjunto-sh', img: 'conjunto-sh', group: 'kits', badge: 'Kit completo', name: 'Conjunto Second House preto', sizes: SIZES, pr: 99.9,"]];
     const p = await page({ patch });
-    const price = (await p.textContent('[data-grid=kits] .card:nth-child(1) .price')).replace(/\s/g, ' ');
+    const price = (await p.textContent('.card[data-id="conjunto-sh"] .price')).replace(/\s/g, ' ');
     assert(price === 'R$ 99,90', 'preço mal formatado: ' + price);
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
-    await p.click('[data-grid=kits] .card:nth-child(1) .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
+    await p.click('.card[data-id="conjunto-sh"] .size:nth-child(1)');
     await p.click('[data-open-bag].iconbtn');
     await p.waitForTimeout(350);
     const total = (await p.textContent('#bagTotal')).replace(/\s/g, ' ');
@@ -350,6 +352,191 @@ const STUBS = () => {
     assert(bad === 0, bad + ' imagens sem carregar');
     assert(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--stroke').includes('data:')), 'traço vermelho sem plano B');
     await ctx.close();
+  });
+
+  // 23. filtros e busca da arara
+  await test('filtros e busca mostram só o que combina e sugerem perguntar quando não acha', async () => {
+    const p = await page();
+    const visible = () => p.$$eval('#grid .card:not([hidden])', (a) => a.map((c) => c.dataset.id));
+    await p.click('#bar [data-filter="camisetas"]');
+    let v = await visible();
+    assert(v.length === 2 && v.every((id) => ['stranger', 'camiseta-str'].includes(id)), 'filtro camisetas errado: ' + v);
+    assert(await p.$$eval('#grid .tile:not([hidden])', (a) => a.length) === 0, 'blocos de chamada deveriam sumir no filtro');
+    assert((await p.textContent('#result')) === '2 peças em Camisetas', 'texto do resultado: ' + await p.textContent('#result'));
+    assert((await p.getAttribute('#bar [data-filter="camisetas"]', 'aria-pressed')) === 'true', 'chip não ficou marcado');
+    await p.click('#bar [data-filter="all"]');
+    await p.fill('#q', 'preto BONE');
+    v = await visible();
+    assert(v.length === 1 && v[0] === 'bone', 'busca sem acento/maiúscula falhou: ' + v);
+    await p.fill('#q', 'xyzabc');
+    assert(await p.isVisible('#noresult'), 'estado sem resultado não apareceu');
+    assert(!(await p.isVisible('#grid')), 'grade deveria sumir sem resultado');
+    await p.click('#noresult [data-ask-q]');
+    await p.waitForTimeout(100);
+    const st = await p.evaluate(() => ({ o: window.__opened, c: window.__copied }));
+    assert(st.o[0] === 'https://ig.me/m/segundacasaskate' && st.c[0].includes('xyzabc'), 'pergunta da busca errada: ' + JSON.stringify(st));
+    await p.click('#noresult [data-clear-q]');
+    assert((await visible()).length === 6, 'limpar busca não voltou tudo');
+    assert((await p.inputValue('#q')) === '', 'campo não foi limpo');
+    await close(p);
+  });
+
+  // 24. menu com filtro
+  await test('link "Camisetas" do menu filtra e rola até a arara', async () => {
+    const p = await page();
+    await p.fill('#q', 'kit');
+    await p.click('.nav a[data-filter="camisetas"]');
+    await p.waitForTimeout(300);
+    assert((await p.getAttribute('#bar [data-filter="camisetas"]', 'aria-pressed')) === 'true', 'filtro não aplicado');
+    assert((await p.inputValue('#q')) === '', 'busca deveria limpar ao vir do menu');
+    const top = await p.evaluate(() => document.getElementById('pecas').getBoundingClientRect().top);
+    assert(top >= 0 && top < 200, 'não rolou até a arara (top=' + top + ')');
+    await close(p);
+  });
+
+  // 25. favoritos
+  await test('favoritar mostra no filtro, persiste e sai com desfazer', async () => {
+    const p = await page();
+    await p.click('.card[data-id="kit-cinza"] .fav');
+    assert((await p.getAttribute('.card[data-id="kit-cinza"] .fav', 'aria-pressed')) === 'true', 'coração não marcou');
+    assert((await p.textContent('#bar [data-fav-count]')) === '1', 'contador de favoritos errado');
+    assert((await p.textContent('#toastAct')) === 'Ver favoritos', 'aviso sem atalho');
+    await p.click('#toastAct');
+    await p.waitForTimeout(200);
+    let v = await p.$$eval('#grid .card:not([hidden])', (a) => a.map((c) => c.dataset.id));
+    assert(v.length === 1 && v[0] === 'kit-cinza', 'filtro favoritos errado: ' + v);
+    await p.reload({ waitUntil: 'load' });
+    assert((await p.getAttribute('.card[data-id="kit-cinza"] .fav', 'aria-pressed')) === 'true', 'favorito não persistiu');
+    await p.click('#bar [data-filter="fav"]');
+    await p.click('.card[data-id="kit-cinza"] .fav');
+    assert(await p.isVisible('#noresult'), 'sem favoritos deveria mostrar o aviso');
+    assert((await p.textContent('#noresult')).includes('ainda não salvou'), 'texto do vazio errado');
+    await p.click('#toastAct');
+    v = await p.$$eval('#grid .card:not([hidden])', (a) => a.map((c) => c.dataset.id));
+    assert(v.length === 1, 'desfazer não voltou o favorito');
+    await close(p);
+    const p2 = await page({ storage: { 'segundacasa:favoritos:v1': JSON.stringify(['bone', 'nao-existe', 3, 'bone', null]) } });
+    assert((await p2.evaluate(() => window.__sc.Favs.list())).join() === 'bone', 'favoritos não foram saneados');
+    await close(p2);
+  });
+
+  // 26. pedir agora
+  await test('"Pedir agora" exige tamanho e manda a peça direto, sem mexer na sacola', async () => {
+    const p = await page();
+    await p.click('.card[data-id="kit-anjos"] .card-name button');
+    await p.click('#pdBuy');
+    assert((await p.textContent('#pdErr')).includes('Escolha um tamanho'), 'sem aviso de tamanho');
+    assert(await p.evaluate(() => window.__opened.length === 0), 'abriu o direct sem tamanho');
+    await p.click('#pdSizes .size[data-size="G"]');
+    await p.click('#pdBuy');
+    await p.waitForSelector('#pdStatus:not([hidden])');
+    const st = await p.evaluate(() => ({ o: window.__opened, c: window.__copied }));
+    assert(st.o[0] === 'https://ig.me/m/segundacasaskate', 'não abriu o direct');
+    assert(st.c[0].includes('Quero pedir') && st.c[0].includes('1x Kit Anjos SH azul-marinho (tam. G)'), 'mensagem errada: ' + st.c[0]);
+    assert((await p.textContent('#pdStatus')).includes('Mensagem copiada'), 'status ausente');
+    assert(await count(p) === 0, 'não deveria mexer na sacola');
+    await close(p);
+  });
+
+  // 27. ajuda de tamanho
+  await test('"Qual meu tamanho?" valida a altura e manda altura e caimento', async () => {
+    const p = await page();
+    await p.click('.card[data-id="conjunto-sh"] .card-name button');
+    await p.click('#pdFitBtn');
+    assert(await p.isVisible('#pdFit'), 'formulário não abriu');
+    assert(await p.evaluate(() => document.activeElement.id === 'fitH'), 'foco não foi para a altura');
+    await p.click('#pdFit [type="submit"]');
+    assert((await p.textContent('#fitErr')).includes('altura'), 'sem erro de altura vazia');
+    await p.fill('#fitH', '300');
+    await p.click('#pdFit [type="submit"]');
+    assert((await p.textContent('#fitErr')).includes('120 e 220'), 'aceitou altura absurda');
+    await p.fill('#fitH', '1.75');
+    await p.click('#pdFit .opt:nth-of-type(3) span');
+    await p.click('#pdFit [type="submit"]');
+    await p.waitForSelector('#pdStatus:not([hidden])');
+    const msg = await p.evaluate(() => window.__copied[0]);
+    assert(msg.includes('Conjunto Second House preto') && msg.includes('175 cm') && msg.includes('mais largo'), 'mensagem errada: ' + msg);
+    await p.click('#pdClose');
+    await p.click('.card[data-id="bone"] .card-name button');
+    assert(!(await p.isVisible('#pdFitBtn')), 'boné de tamanho único não precisa da ajuda');
+    await close(p);
+  });
+
+  // 28. link direto para a peça
+  await test('link #peca/<id> abre a peça certa e endereço inválido é ignorado', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(URL + '#peca/bone', { waitUntil: 'load' });
+    await p.waitForTimeout(200);
+    assert(await p.isVisible('#pd[open]'), 'peça não abriu pelo link');
+    assert((await p.textContent('#pdName')) === 'Five Panel Second House preto', 'abriu a peça errada');
+    await p.click('#pdClose');
+    assert((await p.evaluate(() => location.hash)) === '', 'endereço não foi limpo');
+    await p.goto(URL + '#peca/<script>', { waitUntil: 'load' });
+    await p.reload({ waitUntil: 'load' });
+    assert(!(await p.isVisible('#pd[open]')), 'abriu peça com link inválido');
+    assert(errs.length === 0, 'erros: ' + errs.join(' | '));
+    await ctx.close();
+  });
+
+  // 29. compartilhar
+  await test('compartilhar usa o menu do aparelho ou copia o link da peça', async () => {
+    const p = await page();
+    await p.evaluate(() => { window.__shared = []; navigator.share = (d) => { window.__shared.push(d); return Promise.resolve(); }; });
+    await p.click('.card[data-id="kit-cinza"] .card-name button');
+    await p.click('#pdShare');
+    const sh = await p.evaluate(() => window.__shared[0]);
+    assert(sh && sh.url.endsWith('#peca/kit-cinza') && sh.title === 'Kit Recorte Cinza', 'share errado: ' + JSON.stringify(sh));
+    await p.evaluate(() => { navigator.share = undefined; });
+    await p.click('#pdShare');
+    await p.waitForTimeout(100);
+    assert((await p.evaluate(() => window.__copied.pop())).includes('#peca/kit-cinza'), 'não copiou o link');
+    assert((await p.textContent('#pdShare')) === 'Link copiado', 'sem confirmação de cópia');
+    await close(p);
+  });
+
+  // 30. zoom, veja também e comprar o look
+  await test('zoom na foto, "Veja também" troca a peça e etiquetas do banner abrem a peça', async () => {
+    const p = await page();
+    await p.click('.look-tag[data-open="conjunto-sh"]');
+    assert((await p.textContent('#pdName')) === 'Conjunto Second House preto', 'etiqueta do banner abriu peça errada');
+    await p.click('#pdZoom');
+    assert((await p.getAttribute('#pdZoom', 'aria-pressed')) === 'true', 'zoom não ligou');
+    await p.click('#pdZoom');
+    assert((await p.getAttribute('#pdZoom', 'aria-pressed')) === 'false', 'zoom não desligou');
+    const first = await p.getAttribute('#pdAlsoList button', 'data-open');
+    await p.click('#pdAlsoList button');
+    assert(await p.isVisible('#pd[open]'), 'modal fechou ao trocar de peça');
+    assert((await p.textContent('#pdName')) === (await p.evaluate((id) => window.__sc.CATALOG.find((x) => x.id === id).name, first)), 'não trocou a peça');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(100);
+    assert(!(await p.evaluate(() => document.documentElement.classList.contains('is-locked'))), 'rolagem ficou travada depois de trocar de peça');
+    assert(p.__errors.length === 0, 'erros: ' + p.__errors.join(' | '));
+    await close(p);
+    const m = await page({ viewport: { width: 390, height: 844 }, mobile: true });
+    const tags = await m.$$eval('.look-tag', (a) => a.filter((t) => t.offsetParent).length);
+    assert(tags === 1, 'no celular deveria ter 1 etiqueta, tem ' + tags);
+    await close(m);
+  });
+
+  // 31. atalho de busca
+  await test('tecla "/" leva para a busca', async () => {
+    const p = await page();
+    await p.keyboard.press('/');
+    assert(await p.evaluate(() => document.activeElement.id === 'q'), 'foco não foi para a busca');
+    assert((await p.inputValue('#q')) === '', 'a barra entrou no campo');
+    await close(p);
+  });
+
+  // 32. no celular os botões da peça ficam fixos embaixo
+  await test('no celular "Pedir agora" fica visível sem rolar', async () => {
+    const p = await page({ viewport: { width: 360, height: 740 }, mobile: true });
+    await p.click('.card[data-id="kit-anjos"] .card-name button');
+    await p.waitForTimeout(200);
+    const r = await p.evaluate(() => { const b = document.getElementById('pdBuy').getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight }; });
+    assert(r.bottom <= r.h && r.top > 0, 'botão fora da tela: ' + JSON.stringify(r));
+    await close(p);
   });
 
   // 21. todos os botões e links têm nome acessível e destino
