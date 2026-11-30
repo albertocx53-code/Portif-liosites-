@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Segunda Casa Skate Shop · Kits, camisetas e bonés · Caxias-MA</title>
+<meta name="description" content="Skate shop e street wear no Centro de Caxias-MA. Kits completos, camisetas, bermudas e bonés. Rua 24 de Outubro, 275.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Segunda Casa Skate Shop · Caxias-MA">
+<meta property="og:description" content="Kits completos, camisetas, bermudas e bonés. Rua 24 de Outubro, 275, Centro.">
+<link rel="icon" href="{{FAVICON}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Segunda Casa Skate Shop","address":{"@type":"PostalAddress","streetAddress":"Rua 24 de Outubro, 275 - Centro","addressLocality":"Caxias","addressRegion":"MA","addressCountry":"BR"},"sameAs":["https://www.instagram.com/segundacasaskate/"]}</script>
+<style>
+/* =========================================================
+   1. TOKENS (design system)
+   ========================================================= */
+:root{
+  /* cor */
+  --ink:#111111;
+  --paper:#ffffff;
+  --soft:#f3f3f0;
+  --line:#e3e3de;
+  --mute:#66665f;
+  --red:#d42a20;
+  --red-text:#b8231b;
+  --ok:#1d7a3e;
+  --wa:#1fa855;
+  --on-dark-mute:#a9a9a3;
+  /* tipografia */
+  --font:Montserrat,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-xs:11.5px;
+  --fs-sm:13px;
+  --fs-md:15px;
+  --fs-lg:17px;
+  --fs-h2:clamp(24px,2.6vw,32px);
+  --fs-d2:clamp(30px,3.6vw,46px);
+  --fs-d1:clamp(38px,6.2vw,92px);
+  /* espaço */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:88px;
+  --gutter:clamp(16px,2.4vw,28px);
+  --section:clamp(56px,7vw,88px);
+  --maxw:1240px;
+  --header-h:72px;
+  /* forma */
+  --r1:4px;
+  --r2:8px;
+  --shadow-float:0 8px 24px rgba(17,17,17,.18);
+  /* movimento */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t1:.15s;
+  --t2:.3s;
+}
+@media (max-width:900px){:root{--header-h:60px}}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--s4));-webkit-text-size-adjust:100%}
+html.is-locked{overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs-md)/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.section{margin-top:var(--section)}
+.h2{font-size:var(--fs-h2);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.mk{display:inline-block;background:var(--stroke,none) no-repeat 0 100%/100% .15em;padding-bottom:.15em}
+
+/* =========================================================
+   3. COMPONENTES
+   ========================================================= */
+/* botão */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:var(--r1);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;font-size:13.5px;line-height:1.2;white-space:nowrap;text-align:center;transition:background var(--t1),color var(--t1),border-color var(--t1),transform var(--t1)}
+.btn:active{transform:translateY(1px)}
+.btn--light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn--line{background:transparent;color:var(--ink)}
+.btn--line-light{background:transparent;color:var(--paper);border-color:rgba(255,255,255,.4)}
+.btn--block{width:100%}
+.btn--quiet{background:transparent;border-color:transparent;color:var(--mute);min-height:40px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.btn--quiet.is-confirm{color:var(--red-text);text-decoration:none;border-color:var(--red-text)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (hover:hover){
+  .btn:hover{background:#2b2b2b;border-color:#2b2b2b}
+  .btn--light:hover{background:#e7e7e2;border-color:#e7e7e2}
+  .btn--line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn--line-light:hover{background:transparent;border-color:var(--paper)}
+  .btn--quiet:hover{background:transparent;border-color:transparent;color:var(--ink)}
+  .btn--quiet.is-confirm:hover{border-color:var(--red-text);color:var(--red-text)}
+  .iconbtn:hover{background:var(--soft)}
+  .size:hover{background:var(--ink);color:var(--paper)}
+  .sizes--lg .size:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+  .qty button:hover:not([disabled]){background:var(--line)}
+  .sizes--lg .size[aria-checked="true"]:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .size.is-added:hover{background:var(--ok)}
+}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.link{display:inline-block;padding:var(--s2) 0;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.link:hover{color:var(--red-text)}
+.badge{display:inline-block;background:var(--ink);color:var(--paper);font-size:10.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:var(--r1)}
+.iconbtn{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r2)}
+.count{position:absolute;top:4px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:var(--paper);font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+.count.is-bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+
+/* tamanhos (card e modal) */
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.size{min-width:36px;height:36px;padding:0 10px;border-radius:var(--r1);background:var(--soft);font-size:12px;font-weight:700;transition:background var(--t1),color var(--t1)}
+.size.is-added{background:var(--ok);color:var(--paper)}
+.sizes--lg .size{min-width:52px;height:44px;background:var(--paper);border:1.5px solid var(--line);font-size:13px}
+.sizes--lg .size[aria-checked="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sizes--lg.is-error .size{border-color:var(--red)}
+
+/* status de envio */
+.status{font-size:var(--fs-sm);line-height:1.45;padding:var(--s3) var(--s3) var(--s3) var(--s4);background:var(--soft);border-left:3px solid var(--ok);border-radius:0 var(--r1) var(--r1) 0}
+.status[hidden]{display:none}
+.status.is-warn{border-left-color:var(--red)}
+.status p+p,.status p+textarea,.status textarea+.ctas,.status p+.ctas{margin-top:var(--s2)}
+.status a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.status textarea{display:block;width:100%;min-height:104px;padding:var(--s2);border:1px solid var(--line);border-radius:var(--r1);background:var(--paper);font-size:12.5px;resize:vertical}
+.status .btn{min-height:36px;padding:0 var(--s4);font-size:12.5px}
+
+/* =========================================================
+   4. LAYOUT
+   ========================================================= */
+/* aviso */
+.ann{background:var(--ink);color:var(--paper);font-size:var(--fs-xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase;height:36px;overflow:hidden}
+.ann ul{display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;padding-inline:var(--s4)}
+.ann li{display:flex;align-items:center;color:#d6d6d0}
+.ann li+li::before{content:'';width:1px;height:14px;background:#444;margin:0 var(--s4)}
+.ann b{font-weight:800;color:var(--paper)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:var(--s2)}
+
+/* topo */
+.hd{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.hd-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s5);height:var(--header-h)}
+.logo{display:block;padding:var(--s1) 0}
+.logo img{height:46px;width:auto}
+.nav{display:flex;justify-content:center;gap:var(--s6);font-size:13.5px;font-weight:600}
+.nav a{padding:var(--s2) 0;border-bottom:2px solid transparent;transition:border-color var(--t1)}
+.nav a:hover,.nav a[aria-current="true"]{border-color:var(--ink)}
+.acts{display:flex;align-items:center;gap:var(--s1)}
+.menu-btn{display:none}
+.menu-btn .ic-close,.menu-btn[aria-expanded="true"] .ic-open{display:none}
+.menu-btn[aria-expanded="true"] .ic-close{display:block}
+.mnav{border-top:1px solid var(--line);padding:0 var(--gutter) var(--s3)}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:var(--fs-md);border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:0}
+
+/* banner */
+.hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+.hero-ph{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:clamp(420px,62vh,600px)}
+.hero-ph::after{content:'';position:absolute;inset:0;background:rgba(17,17,17,.54)}
+.hero-ph img{width:100%;height:100%;object-fit:cover;background:#222}
+.hero-tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;padding:var(--s5) var(--gutter)}
+.kick{font-size:var(--fs-xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-size:var(--fs-d1);font-weight:800;line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+.tagline{background:var(--paper);color:var(--ink);font-weight:800;text-transform:uppercase;font-size:clamp(15px,1.8vw,24px);line-height:1.2;padding:10px 28px;letter-spacing:-.01em;margin-top:var(--s1);text-wrap:balance}
+.hero .btn{margin-top:var(--s2)}
+
+/* faixa de informações */
+.info{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.info li{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s5) var(--s4)}
+.info li:first-child{padding-left:0}
+.info li+li{border-left:1px solid var(--line)}
+.info .icon{width:22px;height:22px;margin-top:1px}
+.info b{display:block;font-size:var(--fs-sm);font-weight:700;line-height:1.3}
+.info small{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:2px}
+
+/* vitrines */
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s6) var(--s4)}
+.card{display:flex;flex-direction:column;min-width:0}
+.media{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:var(--r2);overflow:hidden;background:var(--soft)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover){.media:hover img{transform:scale(1.035)}}
+.media .badge{position:absolute;top:10px;left:10px}
+.card-name{margin-top:var(--s2);font-size:13.5px;font-weight:600;line-height:1.35}
+.card-name button{display:block;width:100%;text-align:left;padding:var(--s1) 0}
+.card-name button:hover{text-decoration:underline;text-underline-offset:3px}
+.price{font-size:16px;font-weight:800;line-height:1.3}
+.price-note{font-size:var(--fs-xs);color:var(--mute)}
+.card .sizes{margin-top:var(--s3)}
+.tile{position:relative;display:block;min-height:300px;border-radius:var(--r2);overflow:hidden;background:var(--ink);color:var(--paper)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.88),rgba(17,17,17,.35) 60%,rgba(17,17,17,.2))}
+.tile--solo::after{display:none}
+.tile--solo img{inset:auto;top:var(--s5);left:var(--s5);width:auto;height:64px;object-fit:contain;filter:invert(.95);transition:none}
+@media (hover:hover){.tile:not(.tile--solo):hover img{transform:scale(1.035)}}
+.tile-tx{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s1)}
+.tile-tx b{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.tile-tx span{font-size:12.5px;color:#dcdcd6}
+.tile-tx .tile-btn{margin-top:var(--s3);align-self:flex-start;background:var(--paper);color:var(--ink);font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:var(--r1);white-space:nowrap}
+
+/* sobre */
+.about{background:var(--ink);color:var(--paper);border-radius:var(--r2);padding:clamp(28px,4.2vw,56px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.about .eyebrow{font-size:12px;font-weight:600;color:var(--on-dark-mute)}
+.about h2{font-size:var(--fs-d2);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:var(--s3) 0 var(--s4)}
+.about h2 em{font-weight:600}
+.about p{color:#d2d2cc;font-size:14px;max-width:44ch}
+.about dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s4);margin:var(--s5) 0 var(--s6);font-size:var(--fs-sm)}
+.about dt{color:var(--on-dark-mute)}
+.about figure{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:5/4;background:#222}
+.about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.about figcaption{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.82);font-size:11px;font-weight:600;padding:4px 8px;border-radius:var(--r1)}
+
+/* insta */
+.feed{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2)}
+.feed a{position:relative;display:block;aspect-ratio:1;border-radius:var(--r2);overflow:hidden;background:var(--soft)}
+.feed img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+@media (hover:hover){.feed a:hover img{transform:scale(1.05)}}
+
+/* dúvidas */
+.faq{max-width:780px;margin-inline:auto}
+.faq .h2{text-align:center;margin-bottom:var(--s5)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:58px;padding:var(--s3) 0;font-weight:700;font-size:14.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.75px no-repeat,linear-gradient(currentColor,currentColor) center/1.75px 12px no-repeat;transition:transform var(--t2) var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--red-text)}
+.faq details p{padding:0 0 var(--s5);font-size:14px;color:#3d3d39;max-width:62ch}
+.faq details a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* chamada final */
+.band{margin-top:var(--section);background:var(--ink);color:var(--paper)}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s5) var(--s7);flex-wrap:wrap;padding-block:clamp(40px,5vw,64px)}
+.band h2{font-size:var(--fs-d2);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:20ch;text-wrap:balance}
+.band p{color:var(--on-dark-mute);font-size:14px;margin-top:var(--s3);max-width:44ch}
+
+/* rodapé */
+.ft{background:var(--soft);padding:var(--s8) 0 var(--s6)}
+.ft-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--s6)}
+.flogo{height:56px;width:auto;margin-bottom:var(--s4)}
+.ft p{font-size:var(--fs-sm);color:var(--mute);max-width:34ch}
+.ft h3{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s2)}
+.ft ul{display:flex;flex-direction:column;align-items:flex-start;font-size:var(--fs-sm);color:#4f4f4a}
+.ft ul a,.ft ul button{display:inline-block;padding:6px 0;text-align:left}
+.ft ul a:hover,.ft ul button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.addr{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s4)}
+.addr .icon{width:16px;height:16px;margin-top:2px}
+.ft-b{display:flex;justify-content:space-between;gap:var(--s3) var(--s5);flex-wrap:wrap;margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid #dcdcd6;font-size:var(--fs-xs);color:var(--mute)}
+
+/* botão flutuante */
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:35;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;box-shadow:var(--shadow-float);transition:opacity var(--t2),transform var(--t2) var(--ease)}
+.fab.is-wa{background:var(--wa)}
+.fab .icon{width:24px;height:24px}
+.bag-open .fab,.fab.is-hidden{opacity:0;pointer-events:none;transform:scale(.9)}
+
+/* sacola */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.45);opacity:0;pointer-events:none;transition:opacity var(--t2)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(420px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform var(--t2) var(--ease),visibility 0s linear var(--t2);box-shadow:var(--shadow-float)}
+.bag-open .scrim{opacity:1;pointer-events:auto}
+.bag-open .drawer{transform:none;visibility:visible;transition:transform var(--t2) var(--ease),visibility 0s}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) var(--s3) var(--s3) var(--s5);border-bottom:1px solid var(--line)}
+.drawer-h h2{font-size:18px;font-weight:800}
+.drawer-l{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 var(--s5)}
+.item{display:grid;grid-template-columns:68px 1fr auto;gap:var(--s3) var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:center}
+.item img{width:68px;height:85px;object-fit:cover;border-radius:var(--r1);background:var(--soft)}
+.item b{display:block;font-size:var(--fs-sm);font-weight:700;line-height:1.3}
+.item small{display:block;font-size:12px;color:var(--mute)}
+.item .rm{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:var(--s1) 0;margin-top:2px}
+.item .rm:hover{color:var(--red-text)}
+.qty{display:flex;align-items:center;background:var(--soft);border-radius:var(--r1)}
+.qty button{width:36px;height:36px;font-size:16px;font-weight:700;border-radius:var(--r1)}
+.qty button[disabled]{opacity:.35;cursor:not-allowed}
+.qty output{min-width:22px;text-align:center;font-size:var(--fs-sm);font-weight:700}
+.empty{padding:var(--s8) 0;text-align:center;color:var(--mute);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:var(--s4)}
+.empty .icon{width:32px;height:32px;color:#b5b5ae}
+.drawer-f{padding:var(--s4) var(--s5) max(var(--s5),env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s2)}
+.drawer-f[hidden]{display:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font-size:var(--fs-sm);margin-bottom:var(--s1)}
+.sum b{font-size:15px}
+.sum span{color:var(--mute);text-align:right}
+
+/* modal da peça */
+.pd{border:0;border-radius:var(--r2);background:var(--paper);color:var(--ink);padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;overflow:auto;overscroll-behavior:contain}
+.pd::backdrop{background:rgba(17,17,17,.55)}
+.pd-close{position:absolute;top:var(--s3);right:var(--s3);z-index:2;background:var(--paper)}
+.pd-in{display:grid;grid-template-columns:1fr 1fr}
+.pd-img{aspect-ratio:4/5;background:var(--soft)}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-tx{padding:var(--s6) var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.pd-tx .badge{align-self:flex-start}
+.pd-tx h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;padding-right:var(--s6)}
+.pd-tx .price{font-size:22px}
+.pd-desc{font-size:14px;color:#3d3d39}
+.pd-label{font-size:12px;font-weight:700;margin-bottom:var(--s2)}
+.pd-inbag{font-size:12px;color:var(--ok);font-weight:600}
+.pd-inbag:empty{display:none}
+.pd-err{font-size:12.5px;color:var(--red-text);font-weight:600}
+.pd-err:empty{display:none}
+.pd-tx .ctas{margin-top:auto;padding-top:var(--s2);flex-direction:column}
+
+/* aviso flutuante */
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:var(--s4);max-width:calc(100% - 32px);background:var(--ink);color:var(--paper);padding:var(--s3) var(--s4) var(--s3) var(--s5);border-radius:var(--r2);font-size:var(--fs-sm);font-weight:600;box-shadow:var(--shadow-float);transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity var(--t2),transform var(--t2) var(--ease),visibility 0s linear var(--t2)}
+.toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity var(--t2),transform var(--t2) var(--ease),visibility 0s}
+.toast button{flex:none;min-height:36px;padding:0 var(--s3);border-radius:var(--r1);color:var(--paper);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.toast button:hover{background:#2b2b2b}
+.toast button[hidden]{display:none}
+
+.noscript{padding:var(--s4) var(--gutter);background:#fff4d6;font-size:var(--fs-sm);text-align:center}
+
+/* =========================================================
+   5. RESPONSIVO
+   ========================================================= */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:1fr 1fr}
+  .info li{padding:var(--s4)}
+  .info li:nth-child(odd){border-left:0;padding-left:0}
+  .info li:nth-child(n+3){border-top:1px solid var(--line)}
+  .feed{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .ann .hide-md{display:none}
+  .hd-in{gap:var(--s2)}
+  .menu-btn{display:grid}
+  .nav{display:none}
+  .logo{justify-self:center}
+  .logo img{height:38px}
+  .about{grid-template-columns:1fr}
+  .ft-in{grid-template-columns:1fr 1fr}
+  .ft-brand{grid-column:1/-1}
+  .pd-in{grid-template-columns:1fr}
+  .pd-img{aspect-ratio:1/1}
+  .pd-tx{padding:var(--s5) var(--s4) var(--s4)}
+  .toast{bottom:max(88px,env(safe-area-inset-bottom))}
+}
+@media (max-width:599px){
+  .hero-ph{grid-template-columns:1fr;height:clamp(440px,72vh,620px);height:clamp(440px,72svh,620px)}
+  .hero-ph img:nth-child(n+2){display:none}
+  .hero-ph img{object-position:50% 22%}
+  .grid{gap:var(--s5) var(--s3)}
+  .info{grid-template-columns:1fr}
+  .info li,.info li:nth-child(odd){padding:var(--s3) 0;border-left:0}
+  .info li+li{border-top:1px solid var(--line);border-left:0}
+  .tile-tx{padding:var(--s4)}
+  .tile-tx b{font-size:17px}
+  .tile--solo img{top:var(--s4);left:var(--s4);height:52px}
+  .band .wrap{flex-direction:column;align-items:flex-start}
+  .fab{width:52px;height:52px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){
+  .ann .hide-sm{display:none}
+  .tagline{font-size:14px;padding:8px 16px}
+  .sec-h{flex-direction:column;gap:0}
+  .drawer-h{padding-left:var(--s4)}
+  .drawer-l{padding:0 var(--s4)}
+  .drawer-f{padding-inline:var(--s4)}
+  .item{grid-template-columns:56px 1fr;grid-template-rows:auto auto}
+  .item img{width:56px;height:70px;grid-row:span 2}
+  .item .qty{justify-self:start}
+}
+@media (max-width:374px){
+  .sizes{gap:4px}
+  .card .size{min-width:30px;height:32px;padding:0 6px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">Ative o JavaScript para ver as fotos e montar a sacola. Instagram da loja: <a href="https://www.instagram.com/segundacasaskate/">@segundacasaskate</a></p></noscript>
+
+<div class="ann" role="region" aria-label="Aviso">
+  <ul>
+    <li><span class="dot" aria-hidden="true"></span><b><span class="hide-sm">Skate shop · </span>Caxias-MA</b></li>
+    <li class="hide-md">Monte o kit: camiseta + bermuda + boné</li>
+    <li>Pedido pelo&nbsp;<b data-channel>direct</b></li>
+  </ul>
+</div>
+
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <button class="iconbtn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav">
+      <svg class="icon ic-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <a class="logo" href="#top" aria-label="Segunda Casa Skate Shop, voltar ao início"><img data-asset="logo" width="71" height="46" alt="2ª Casa Skate Shop"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#kits">Kits completos</a>
+      <a href="#pecas">Camisetas e bonés</a>
+      <a href="#loja">A loja</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="acts">
+      <a class="iconbtn" data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener" aria-label="Instagram da loja (abre em nova aba)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <button class="iconbtn" data-open-bag aria-label="Abrir sacola, 0 peças">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 7.5h13l-1 12.5h-11z"/><path d="M9 7.5a3 3 0 0 1 6 0"/></svg>
+        <span class="count" data-count data-n="0" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu">
+    <a href="#kits">Kits completos</a>
+    <a href="#pecas">Camisetas e bonés</a>
+    <a href="#loja">A loja</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-ph" aria-hidden="true">
+      <img data-asset="modelo" alt="" fetchpriority="high">
+      <img data-asset="conjunto-sh" alt="">
+      <img data-asset="kit-anjos" alt="">
+    </div>
+    <div class="hero-tx">
+      <p class="kick">Segunda Casa Skate Shop</p>
+      <h1 id="heroTitle">Achei seu<br><span class="mk">kit aqui.</span></h1>
+      <p class="tagline">Camiseta + bermuda + boné</p>
+      <a class="btn btn--light" href="#kits">Ver os kits</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="info" aria-label="Como funciona">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Loja física no Centro</b><small>Rua 24 de Outubro, 275</small></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1"/><path d="M12 7.2v1.6L3.5 15.5a1 1 0 0 0 .6 1.8h15.8a1 1 0 0 0 .6-1.8L12 8.8"/></svg><div><b>Prova antes de levar</b><small>Na loja, sem pressa</small></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3.5 6.5l2 4 2-1V20h9V9.5l2 1 2-4-5-3c0 1.5-1.4 2.6-3.5 2.6S8.5 5 8.5 3.5z"/></svg><div><b>Kit completo</b><small>Camiseta, bermuda e boné</small></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/></svg><div><b>Pedido pelo <span data-channel>direct</span></b><small>A loja confirma preço e tamanho</small></div></li>
+    </ul>
+
+    <section class="section" id="kits" aria-labelledby="kitsTitle">
+      <div class="sec-h"><h2 class="h2" id="kitsTitle">Kits completos</h2><a class="link" data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">Ver mais no Insta</a></div>
+      <div class="grid" data-grid="kits"></div>
+    </section>
+
+    <section class="section" id="pecas" aria-labelledby="pecasTitle">
+      <div class="sec-h"><h2 class="h2" id="pecasTitle">Camisetas e bonés</h2><a class="link" data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">Ver mais no Insta</a></div>
+      <div class="grid" data-grid="pecas"></div>
+    </section>
+
+    <section class="section about" id="loja" aria-labelledby="lojaTitle">
+      <div>
+        <p class="eyebrow">Sobre a Segunda Casa</p>
+        <h2 id="lojaTitle">Skate shop de rua, no <em>centro</em> de Caxias.</h2>
+        <p>Arara cheia de camiseta, bermuda e conjunto, shape na vitrine e boné na parede. Chega, prova e sai com o kit montado.</p>
+        <dl>
+          <dt>Endereço</dt><dd>Rua 24 de Outubro, 275 · Centro · Caxias-MA</dd>
+          <dt>Instagram</dt><dd>@segundacasaskate</dd>
+          <dt>Pedidos</dt><dd data-orders>Pelo direct do Insta</dd>
+        </dl>
+        <div class="ctas">
+          <a class="btn btn--light" data-link="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%2024%20de%20Outubro%2C%20275%2C%20Centro%2C%20Caxias%20-%20MA" target="_blank" rel="noopener">Como chegar</a>
+          <button class="btn btn--line-light" data-chat><span>Chamar no <span data-channel>direct</span></span></button>
+        </div>
+      </div>
+      <figure><img data-asset="calcada" loading="lazy" alt="Calçada da loja, com shapes de skate na vitrine"><figcaption>Na porta da loja</figcaption></figure>
+    </section>
+
+    <section class="section" id="insta" aria-labelledby="instaTitle">
+      <div class="sec-h"><h2 class="h2" id="instaTitle">Direto do Insta</h2><a class="link" data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">@segundacasaskate</a></div>
+      <div class="feed" data-feed></div>
+    </section>
+
+    <section class="section faq" id="duvidas" aria-labelledby="faqTitle">
+      <h2 class="h2" id="faqTitle">Dúvidas frequentes</h2>
+      <details><summary>Onde fica a loja?</summary><p>Rua 24 de Outubro, 275, no Centro de Caxias-MA. <a data-link="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%2024%20de%20Outubro%2C%20275%2C%20Centro%2C%20Caxias%20-%20MA" target="_blank" rel="noopener">Abrir no Maps</a></p></details>
+      <details><summary>Como faço o pedido pelo site?</summary><p>Escolha a peça e o tamanho, separe na sacola e toque em "Mandar pedido". A lista vai para o <span data-channel>direct</span> da loja, que responde com preço e disponibilidade.</p></details>
+      <details><summary>Por que não aparece o preço?</summary><p>Os preços ainda não estão no site. A loja confirma na conversa, junto com o tamanho. Se preferir, passe na loja e veja na hora.</p></details>
+      <details><summary>Como sei meu tamanho?</summary><p>Na loja dá para provar. Pelo <span data-channel>direct</span>, mande sua altura e o caimento que você curte (mais justo ou mais largo) e pergunte qual tamanho vai melhor.</p></details>
+      <details><summary>Faz entrega?</summary><p>Combine direto com a loja pelo <span data-channel>direct</span>.</p></details>
+    </section>
+  </div>
+
+  <section class="band" aria-labelledby="bandTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="bandTitle">A falta de kits embaça a vista.</h2>
+        <p>Kit novo e reposição aparecem primeiro no Insta da loja.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn btn--light" data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">Seguir @segundacasaskate</a>
+        <button class="btn btn--line-light" data-chat><span>Chamar no <span data-channel>direct</span></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-in">
+      <div class="ft-brand">
+        <img class="flogo" data-asset="logo" loading="lazy" width="86" height="56" alt="2ª Casa Skate Shop">
+        <p>Skate shop e street wear no Centro de Caxias. Kits completos, camisetas, bermudas e bonés.</p>
+        <p class="addr"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Rua 24 de Outubro, 275 · Centro · Caxias-MA</p>
+      </div>
+      <div><h3>Loja</h3><ul><li><a href="#kits">Kits completos</a></li><li><a href="#pecas">Camisetas</a></li><li><a href="#pecas">Bonés</a></li><li><a href="#loja">A loja</a></li></ul></div>
+      <div><h3>Ajuda</h3><ul><li><button data-chat>Chamar no <span data-channel>direct</span></button></li><li><a href="#duvidas">Dúvidas</a></li><li><button data-open-bag>Minha sacola</button></li><li><a data-link="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%2024%20de%20Outubro%2C%20275%2C%20Centro%2C%20Caxias%20-%20MA" target="_blank" rel="noopener">Como chegar</a></li></ul></div>
+      <div><h3>Siga</h3><ul><li><a data-link="ig" href="https://www.instagram.com/segundacasaskate/" target="_blank" rel="noopener">Instagram</a></li><li data-wa-item hidden><a data-link="wa" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="ft-b"><span>© 2026 Segunda Casa Skate Shop · Caxias-MA</span><span>Fotos: @segundacasaskate · camiseta Stranger com @milalalima</span></div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" data-chat aria-label="Chamar a loja no direct">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/></svg>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" inert>
+  <div class="drawer-h"><h2 id="drawerTitle">Sua sacola</h2><button class="iconbtn" id="drawerClose" aria-label="Fechar sacola"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer-l" id="bagList"></div>
+  <div class="drawer-f" id="bagFoot" hidden>
+    <p class="sum"><b id="bagCount"></b><span id="bagTotal"></span></p>
+    <div class="status" id="bagStatus" role="status" aria-live="polite" hidden></div>
+    <button class="btn btn--block" id="bagSend"><span>Mandar pedido no <span data-channel>direct</span></span></button>
+    <button class="btn btn--line btn--block" id="bagCopy">Copiar lista</button>
+    <button class="btn btn--quiet" id="bagClear">Esvaziar sacola</button>
+  </div>
+</aside>
+
+<dialog class="pd" id="pd" aria-labelledby="pdName">
+  <button class="iconbtn pd-close" id="pdClose" aria-label="Fechar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="pd-in">
+    <div class="pd-img"><img id="pdImg" alt=""></div>
+    <div class="pd-tx">
+      <span class="badge" id="pdBadge"></span>
+      <h2 id="pdName"></h2>
+      <div><p class="price" id="pdPrice"></p><p class="price-note" id="pdNote"></p></div>
+      <p class="pd-desc" id="pdDesc"></p>
+      <div>
+        <p class="pd-label" id="pdSizeLabel">Tamanho</p>
+        <div class="sizes sizes--lg" id="pdSizes" role="radiogroup" aria-labelledby="pdSizeLabel"></div>
+      </div>
+      <p class="pd-inbag" id="pdInBag"></p>
+      <p class="pd-err" id="pdErr" role="alert"></p>
+      <div class="status" id="pdStatus" role="status" aria-live="polite" hidden></div>
+      <div class="ctas">
+        <button class="btn btn--block" id="pdAdd">Separar na sacola</button>
+        <button class="btn btn--line btn--block" id="pdAsk"><span>Perguntar no <span data-channel>direct</span></span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   1. CONFIGURAÇÃO DA LOJA (edite aqui)
+   ========================================================= */
+const CONFIG = {
+  instagram: 'segundacasaskate',
+  // WhatsApp da loja: só dígitos, com 55 + DDD. Ex.: '5599900000000'.
+  // Vazio = pedidos vão pelo direct do Instagram.
+  whatsapp: '',
+  mapsQuery: 'Rua 24 de Outubro, 275, Centro, Caxias - MA',
+  maxQty: 20,
+  storageKey: 'segundacasa:sacola:v1',
+  legacyStorageKeys: ['sc5-bag', 'sc4-bag']
+};
+
+/* =========================================================
+   2. CATÁLOGO
+   pr = preço em reais (ex.: 99.9). null = mostra "Consulte".
+   ========================================================= */
+const SIZES = ['P', 'M', 'G', 'GG'];
+const PRODUCTS = [
+  { id: 'conjunto-sh', img: 'conjunto-sh', group: 'kits', badge: 'Kit completo', name: 'Conjunto Second House preto', sizes: SIZES, pr: null,
+    desc: 'Camiseta e bermuda pretas com vivo branco e o SH no peito e na perna. Vai junto ou separado.', alt: 'Conjunto preto de camiseta e bermuda com vivo branco' },
+  { id: 'kit-anjos', img: 'kit-anjos', group: 'kits', badge: 'Kit completo', name: 'Kit Anjos SH azul-marinho', sizes: SIZES, pr: null,
+    desc: 'Camiseta azul-marinho com a estampa dos anjos, bermuda cargo bege e boné azul e bege.', alt: 'Camiseta azul-marinho com anjos, bermuda cargo bege e boné' },
+  { id: 'kit-cinza', img: 'kit-cinza', group: 'kits', badge: 'Kit completo', name: 'Kit Recorte Cinza', sizes: SIZES, pr: null,
+    desc: 'Camiseta preta com recorte cinza, bermuda no mesmo esquema e boné cinza para fechar.', alt: 'Camiseta preta com recortes cinza, bermuda e boné cinza' },
+  { id: 'stranger', img: 'stranger', group: 'pecas', badge: 'Camiseta', name: 'Camisetas Stranger Company pretas', sizes: SIZES, pr: null,
+    desc: 'Duas estampas na arara: a da serra e a da capa. Diga no direct qual você quer.', alt: 'Duas camisetas pretas Stranger Company no chão de madeira' },
+  { id: 'camiseta-str', img: 'modelo', group: 'pecas', badge: 'Camiseta', name: 'Camiseta Stranger preta', sizes: SIZES, pr: null,
+    desc: 'A da foto com a @milalalima. Preta, logo pequeno no peito, fica boa até amarrada.', alt: 'Mulher usando camiseta preta Stranger' },
+  { id: 'bone', img: 'bone', group: 'pecas', badge: 'Boné', name: 'Five Panel Second House preto', sizes: ['Único'], pr: null,
+    desc: 'Five panel preto com "Second House" bordado em letra script na frente.', alt: 'Boné five panel preto com bordado Second House' }
+];
+const TILES = {
+  kits: { img: 'calcada', title: 'Monte o seu na loja', text: 'Rua 24 de Outubro, 275 · Centro', cta: 'Como chegar', href: '#loja' },
+  pecas: { img: null, title: 'Tem mais na arara', text: 'Peça nova e reposição saem no Insta', cta: 'Ver no Insta', link: 'ig' }
+};
+const FEED = [['modelo', '50% 20%'], ['stranger'], ['calcada', '50% 55%'], ['bone'], ['kit-cinza'], ['kit-anjos']];
+
+/* =========================================================
+   3. IMAGENS: base64 embutido -> Blob URL (uma cópia em memória)
+   ========================================================= */
+const ASSET_DATA = {{ASSETS}};
+const ASSETS = {};
+for (const [key, a] of Object.entries(ASSET_DATA)) {
+  try {
+    const bin = atob(a.d), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    ASSETS[key] = URL.createObjectURL(new Blob([bytes], { type: a.t }));
+  } catch (e) {
+    ASSETS[key] = 'data:' + a.t + ';base64,' + a.d;
+  }
+}
+if (ASSETS.stroke) document.documentElement.style.setProperty('--stroke', 'url("' + ASSETS.stroke + '")');
+/* plano B: se o ambiente bloquear blob:, troca tudo para data: (mais memória, mas funciona) */
+const KEY_BY_URL = new Map(Object.entries(ASSETS).map(([k, u]) => [u, k]));
+let usingDataURLs = false;
+function useDataURLs() {
+  if (usingDataURLs) return;
+  usingDataURLs = true;
+  for (const k of Object.keys(ASSETS)) ASSETS[k] = 'data:' + ASSET_DATA[k].t + ';base64,' + ASSET_DATA[k].d;
+  document.querySelectorAll('img').forEach((img) => { const k = KEY_BY_URL.get(img.getAttribute('src')); if (k) img.src = ASSETS[k]; });
+  document.documentElement.style.setProperty('--stroke', 'url("' + ASSETS.stroke + '")');
+}
+document.addEventListener('error', (e) => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && (t.getAttribute('src') || '').startsWith('blob:')) useDataURLs();
+}, true);
+
+/* =========================================================
+   4. UTILITÁRIOS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const brl = (v) => money.format(v);
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const CHANNEL = CONFIG.whatsapp ? 'WhatsApp' : 'direct';
+const LINKS = {
+  ig: 'https://www.instagram.com/' + CONFIG.instagram + '/',
+  dm: 'https://ig.me/m/' + CONFIG.instagram,
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.mapsQuery),
+  wa: CONFIG.whatsapp ? 'https://wa.me/' + CONFIG.whatsapp : ''
+};
+
+/* catálogo validado: peça com dado faltando não entra (e avisa no console) */
+const CATALOG = PRODUCTS.filter((p) => {
+  const ok = p && typeof p.id === 'string' && ASSETS[p.img] && Array.isArray(p.sizes) && p.sizes.length > 0 &&
+    (p.pr === null || (typeof p.pr === 'number' && p.pr > 0));
+  if (!ok) console.warn('[catálogo] peça ignorada por dado inválido:', p && p.id);
+  return ok;
+});
+const BY_ID = new Map(CATALOG.map((p) => [p.id, p]));
+const priceLabel = (p) => (p.pr ? brl(p.pr) : 'Consulte');
+const priceNote = (p) => (p.pr ? 'Confirme o tamanho no ' + CHANNEL : 'Preço e estoque no ' + CHANNEL);
+
+let scrollLocks = 0;
+function lockScroll(on) {
+  scrollLocks = Math.max(0, scrollLocks + (on ? 1 : -1));
+  const root = document.documentElement;
+  if (scrollLocks && !root.classList.contains('is-locked')) {
+    const gap = window.innerWidth - root.clientWidth;
+    document.body.style.paddingRight = gap > 0 ? gap + 'px' : '';
+    root.classList.add('is-locked');
+  } else if (!scrollLocks) {
+    root.classList.remove('is-locked');
+    document.body.style.paddingRight = '';
+  }
+}
+
+/* =========================================================
+   5. ESTADO: SACOLA (validada, persistida, sincronizada entre abas)
+   ========================================================= */
+const Bag = (() => {
+  let items = [];
+  const subs = new Set();
+  function sanitize(raw) {
+    const out = [];
+    if (!Array.isArray(raw)) return out;
+    for (const x of raw) {
+      const p = x && BY_ID.get(x.id);
+      if (!p || !p.sizes.includes(x.s)) continue;
+      const q = Math.min(CONFIG.maxQty, Math.max(1, Math.floor(Number(x.q)) || 1));
+      const same = out.find((y) => y.id === x.id && y.s === x.s);
+      if (same) same.q = Math.min(CONFIG.maxQty, same.q + q);
+      else out.push({ id: x.id, s: x.s, q });
+    }
+    return out;
+  }
+  function read() {
+    try {
+      let raw = localStorage.getItem(CONFIG.storageKey);
+      if (raw === null) {
+        for (const k of CONFIG.legacyStorageKeys) { raw = localStorage.getItem(k); if (raw !== null) break; }
+      }
+      return sanitize(JSON.parse(raw || '[]'));
+    } catch (e) { return []; }
+  }
+  function write() {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(items)); } catch (e) { /* sem armazenamento: a sacola vale só nesta aba */ }
+  }
+  function commit(change) { write(); subs.forEach((fn) => fn(change)); }
+  items = read();
+  return {
+    list: () => items.map((x) => ({ ...x })),
+    count: () => items.reduce((a, x) => a + x.q, 0),
+    qtyOf: (id) => items.filter((x) => x.id === id),
+    total() {
+      if (!items.length || items.some((x) => !BY_ID.get(x.id).pr)) return null;
+      return items.reduce((a, x) => a + BY_ID.get(x.id).pr * x.q, 0);
+    },
+    add(id, s) {
+      const p = BY_ID.get(id);
+      if (!p || !p.sizes.includes(s)) return 'invalid';
+      const same = items.find((x) => x.id === id && x.s === s);
+      if (same && same.q >= CONFIG.maxQty) return 'max';
+      if (same) same.q++; else items.push({ id, s, q: 1 });
+      commit({ type: 'add', id, s });
+      return 'ok';
+    },
+    step(i, d) {
+      const x = items[i];
+      if (!x) return;
+      x.q = Math.min(CONFIG.maxQty, Math.max(1, x.q + d));
+      commit({ type: 'qty', i });
+    },
+    remove(i) {
+      const [x] = items.splice(i, 1);
+      commit({ type: 'remove', i });
+      return x;
+    },
+    insert(i, x) { items.splice(Math.min(i, items.length), 0, x); items = sanitize(items); commit({ type: 'insert' }); },
+    clear() { const prev = items; items = []; commit({ type: 'clear' }); return prev; },
+    restore(prev) { items = sanitize(prev); commit({ type: 'restore' }); },
+    reload() { items = read(); subs.forEach((fn) => fn({ type: 'sync' })); },
+    subscribe(fn) { subs.add(fn); }
+  };
+})();
+window.addEventListener('storage', (e) => { if (e.key === CONFIG.storageKey) Bag.reload(); });
+
+/* =========================================================
+   6. CONTATO: abre direct/WhatsApp e copia a mensagem,
+      com recuperação se o navegador bloquear algo
+   ========================================================= */
+function openExternal(url) {
+  let w = null;
+  try { w = window.open(url, '_blank'); } catch (e) { w = null; }
+  if (!w) return false;
+  try { w.opener = null; } catch (e) { /* ignora */ }
+  return true;
+}
+function copyText(text) {
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  };
+  try {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, legacy);
+  } catch (e) { /* cai no método antigo */ }
+  return Promise.resolve(legacy());
+}
+/* envia o texto; devolve {opened, copied, url, text} */
+function contact(text) {
+  if (CONFIG.whatsapp) {
+    const url = LINKS.wa + '?text=' + encodeURIComponent(text);
+    return Promise.resolve({ opened: openExternal(url), copied: true, url, text, wa: true });
+  }
+  const copying = copyText(text);            // começa durante o clique
+  const opened = openExternal(LINKS.dm);      // abre no mesmo clique (evita bloqueio de pop-up)
+  return copying.then((copied) => ({ opened, copied, url: LINKS.dm, text }));
+}
+function renderStatus(el, r) {
+  const link = '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">Abrir o ' + CHANNEL + '</a>';
+  let html, warn = false;
+  if (r.wa) {
+    html = r.opened ? '<p>Abrimos o WhatsApp com a mensagem pronta. É só enviar.</p>'
+      : '<p>O navegador bloqueou a nova aba.</p><p>' + link + '</p>';
+    warn = !r.opened;
+  } else if (r.opened && r.copied) {
+    html = '<p><b>Mensagem copiada.</b> No direct da loja, é só colar e enviar.</p><p>' + link + ' de novo</p>';
+  } else if (!r.opened && r.copied) {
+    warn = true;
+    html = '<p>O navegador bloqueou a nova aba, mas a mensagem já está copiada.</p><p>' + link + ' e cole lá.</p>';
+  } else {
+    warn = true;
+    html = '<p>' + (r.opened ? 'Abrimos o direct, mas' : 'O navegador bloqueou a nova aba e') + ' não deu para copiar sozinho. Copie a mensagem abaixo e cole no direct:</p>' +
+      '<textarea readonly aria-label="Mensagem para enviar">' + esc(r.text) + '</textarea>' +
+      '<div class="ctas"><button class="btn" data-copy-again>Copiar</button>' + (r.opened ? '' : link) + '</div>';
+  }
+  el.innerHTML = html;
+  el.classList.toggle('is-warn', warn);
+  el.hidden = false;
+  const again = el.querySelector('[data-copy-again]');
+  if (again) {
+    const ta = el.querySelector('textarea');
+    ta.addEventListener('focus', () => ta.select());
+    again.addEventListener('click', () => copyText(r.text).then((ok) => {
+      again.textContent = ok ? 'Copiado' : 'Selecione e copie';
+      if (!ok) { ta.focus(); ta.select(); }
+    }));
+  }
+}
+
+/* =========================================================
+   7. AVISO FLUTUANTE (toast) com ação opcional
+   ========================================================= */
+const Toast = (() => {
+  const el = $('#toast'), msg = $('#toastMsg'), btn = $('#toastAct');
+  let timer = 0, action = null;
+  function hide() { el.classList.remove('is-on'); action = null; }
+  function show(text, opts = {}) {
+    msg.textContent = text;
+    action = opts.onAction || null;
+    btn.hidden = !action;
+    if (action) btn.textContent = opts.label;
+    el.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(hide, opts.ms || 4200);
+  }
+  btn.addEventListener('click', () => { const a = action; hide(); if (a) a(); });
+  el.addEventListener('pointerenter', () => clearTimeout(timer));
+  el.addEventListener('pointerleave', () => { if (el.classList.contains('is-on')) timer = setTimeout(hide, 1800); });
+  return { show, hide };
+})();
+
+/* =========================================================
+   8. RENDERIZAÇÃO DAS VITRINES
+   ========================================================= */
+function cardHTML(p) {
+  const sizes = p.sizes.map((s) =>
+    '<button class="size" data-quick="' + esc(p.id) + '" data-size="' + esc(s) + '" aria-label="Separar ' + esc(p.name) + ', tamanho ' + esc(s) + '">' + esc(s) + '</button>').join('');
+  return '<article class="card" data-id="' + esc(p.id) + '">' +
+    '<button class="media" data-open="' + esc(p.id) + '" tabindex="-1" aria-hidden="true"><img src="' + ASSETS[p.img] + '" alt="" loading="lazy" decoding="async"><span class="badge">' + esc(p.badge) + '</span></button>' +
+    '<h3 class="card-name"><button data-open="' + esc(p.id) + '">' + esc(p.name) + '</button></h3>' +
+    '<p class="price">' + priceLabel(p) + '</p>' +
+    '<p class="price-note">' + priceNote(p) + '</p>' +
+    '<div class="sizes" role="group" aria-label="Separar na sacola por tamanho">' + sizes + '</div>' +
+  '</article>';
+}
+function tileHTML(t) {
+  const href = t.link ? LINKS[t.link] : t.href;
+  const ext = t.link ? ' target="_blank" rel="noopener"' : '';
+  const img = t.img ? '<img src="' + ASSETS[t.img] + '" alt="" loading="lazy" decoding="async">' : '<img src="' + ASSETS.logo + '" alt="">';
+  return '<a class="tile' + (t.img ? '' : ' tile--solo') + '" href="' + esc(href) + '"' + ext + '>' + img +
+    '<span class="tile-tx"><b>' + esc(t.title) + '</b><span>' + esc(t.text) + '</span><span class="tile-btn">' + esc(t.cta) + ' →</span></span></a>';
+}
+$$('[data-grid]').forEach((grid) => {
+  const g = grid.dataset.grid;
+  grid.innerHTML = CATALOG.filter((p) => p.group === g).map(cardHTML).join('') + (TILES[g] ? tileHTML(TILES[g]) : '');
+});
+$('[data-feed]').innerHTML = FEED.filter(([k]) => ASSETS[k]).map(([k, pos]) =>
+  '<a href="' + LINKS.ig + '" target="_blank" rel="noopener" aria-label="Abrir o Instagram da loja"><img src="' + ASSETS[k] + '" alt="" loading="lazy" decoding="async"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></a>').join('');
+
+/* imagens estáticas, links e canal de contato */
+$$('img[data-asset]').forEach((img) => { const u = ASSETS[img.dataset.asset]; if (u) img.src = u; });
+$$('[data-link]').forEach((a) => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
+$$('[data-channel]').forEach((el) => { el.textContent = CHANNEL; });
+if (CONFIG.whatsapp) {
+  $$('[data-orders]').forEach((el) => { el.textContent = 'Pelo WhatsApp ou pelo direct'; });
+  $$('[data-wa-item]').forEach((el) => { el.hidden = false; });
+  $('#fab').classList.add('is-wa');
+  $('#fab').setAttribute('aria-label', 'Chamar a loja no WhatsApp');
+}
+
+/* =========================================================
+   9. SACOLA (gaveta)
+   ========================================================= */
+const Drawer = (() => {
+  const el = $('#drawer'), list = $('#bagList'), foot = $('#bagFoot'), status = $('#bagStatus');
+  const clearBtn = $('#bagClear');
+  let opener = null, isOpen = false, confirmTimer = 0;
+  const background = () => $$('body > *').filter((n) => !['drawer', 'scrim', 'toast'].includes(n.id) && n.tagName !== 'SCRIPT' && n.tagName !== 'DIALOG');
+
+  function render() {
+    const items = Bag.list();
+    const n = Bag.count();
+    $$('[data-count]').forEach((c) => { c.textContent = n; c.dataset.n = n; });
+    $$('[data-open-bag].iconbtn').forEach((b) => b.setAttribute('aria-label', 'Abrir sacola, ' + plural(n, 'peça', 'peças')));
+    if (!items.length) {
+      list.innerHTML = '<div class="empty"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 7.5h13l-1 12.5h-11z"/><path d="M9 7.5a3 3 0 0 1 6 0"/></svg><p>Sua sacola está vazia.</p><a class="btn btn--line" href="#kits" data-close-bag>Ver os kits</a></div>';
+      foot.hidden = true;
+      return;
+    }
+    foot.hidden = false;
+    // guarda o foco para devolver depois de redesenhar
+    const f = document.activeElement && list.contains(document.activeElement) ? document.activeElement : null;
+    const fKey = f ? (f.dataset.act || '') + ':' + (f.dataset.i || '') : '';
+    list.innerHTML = items.map((x, i) => {
+      const p = BY_ID.get(x.id);
+      return '<div class="item">' +
+        '<img src="' + ASSETS[p.img] + '" alt="">' +
+        '<div><b>' + esc(p.name) + '</b><small>Tamanho ' + esc(x.s) + (p.pr ? ' · ' + brl(p.pr * x.q) : '') + '</small>' +
+        '<button class="rm" data-act="rm" data-i="' + i + '" aria-label="Remover ' + esc(p.name) + ' tamanho ' + esc(x.s) + '">Remover</button></div>' +
+        '<div class="qty" role="group" aria-label="Quantidade de ' + esc(p.name) + '">' +
+          '<button data-act="dec" data-i="' + i + '" aria-label="Diminuir"' + (x.q <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<output aria-live="polite">' + x.q + '</output>' +
+          '<button data-act="inc" data-i="' + i + '" aria-label="Aumentar"' + (x.q >= CONFIG.maxQty ? ' disabled' : '') + '>+</button>' +
+        '</div></div>';
+    }).join('');
+    $('#bagCount').textContent = plural(n, 'peça', 'peças');
+    const t = Bag.total();
+    $('#bagTotal').textContent = t === null ? 'Valor confirmado pela loja' : brl(t);
+    if (fKey) {
+      const again = list.querySelector('[data-act="' + fKey.split(':')[0] + '"][data-i="' + fKey.split(':')[1] + '"]');
+      (again && !again.disabled ? again : el.querySelector('#drawerClose')).focus({ preventScroll: true });
+    }
+  }
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    opener = document.activeElement;
+    el.inert = false;
+    background().forEach((n) => { n.inert = true; });
+    document.body.classList.add('bag-open');
+    lockScroll(true);
+    setTimeout(() => $('#drawerClose').focus({ preventScroll: true }), 60);
+  }
+  function close(returnFocus = true) {
+    if (!isOpen) return;
+    isOpen = false;
+    el.inert = true;
+    background().forEach((n) => { n.inert = false; });
+    document.body.classList.remove('bag-open');
+    lockScroll(false);
+    resetClear();
+    if (returnFocus && opener && opener.isConnected && opener.offsetParent !== null && !opener.closest('#toast')) opener.focus({ preventScroll: true });
+  }
+  function resetClear() { clearTimeout(confirmTimer); clearBtn.classList.remove('is-confirm'); clearBtn.textContent = 'Esvaziar sacola'; }
+
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if (b.dataset.act === 'inc') Bag.step(i, 1);
+    else if (b.dataset.act === 'dec') Bag.step(i, -1);
+    else if (b.dataset.act === 'rm') {
+      const removed = Bag.remove(i);
+      const p = removed && BY_ID.get(removed.id);
+      if (p) Toast.show('Removido: ' + p.name, { label: 'Desfazer', onAction: () => Bag.insert(i, removed) });
+    }
+  });
+  clearBtn.addEventListener('click', () => {
+    if (!clearBtn.classList.contains('is-confirm')) {
+      clearBtn.classList.add('is-confirm');
+      clearBtn.textContent = 'Toque de novo para esvaziar';
+      confirmTimer = setTimeout(resetClear, 4000);
+      return;
+    }
+    resetClear();
+    const prev = Bag.clear();
+    status.hidden = true;
+    Toast.show('Sacola esvaziada', { label: 'Desfazer', onAction: () => Bag.restore(prev) });
+  });
+  $('#bagSend').addEventListener('click', () => {
+    const btn = $('#bagSend');
+    btn.setAttribute('aria-busy', 'true');
+    contact(orderText()).then((r) => { renderStatus(status, r); btn.removeAttribute('aria-busy'); });
+  });
+  $('#bagCopy').addEventListener('click', () => {
+    copyText(orderText()).then((ok) => {
+      if (ok) { status.innerHTML = '<p><b>Lista copiada.</b> Cole no ' + CHANNEL + ' da loja.</p>'; status.classList.remove('is-warn'); status.hidden = false; }
+      else renderStatus(status, { opened: true, copied: false, url: CONFIG.whatsapp ? LINKS.wa : LINKS.dm, text: orderText() });
+    });
+  });
+  el.addEventListener('click', (e) => { if (e.target.closest('[data-close-bag]')) close(false); });
+  $('#drawerClose').addEventListener('click', () => close());
+  $('#scrim').addEventListener('click', () => close());
+  Bag.subscribe((change) => {
+    render();
+    if (change.type !== 'qty') status.hidden = true;
+  });
+  render();
+  return { open, close, isOpen: () => isOpen };
+})();
+
+function orderText() {
+  const items = Bag.list();
+  const lines = items.map((x) => {
+    const p = BY_ID.get(x.id);
+    return '- ' + x.q + 'x ' + p.name + ' (tam. ' + x.s + ')' + (p.pr ? ' · ' + brl(p.pr * x.q) : '');
+  });
+  const t = Bag.total();
+  return ['Oi, Segunda Casa! Montei esse pedido no site:'].concat(lines, t === null ? [] : ['Total: ' + brl(t)], ['Pode confirmar o valor e se tem disponível?']).join('\n');
+}
+
+/* =========================================================
+   10. PEÇA ABERTA (modal)
+   ========================================================= */
+const Product = (() => {
+  const dlg = $('#pd'), sizesEl = $('#pdSizes'), err = $('#pdErr'), status = $('#pdStatus');
+  let cur = null, size = null;
+  const canModal = typeof dlg.showModal === 'function';
+
+  function paintSizes() {
+    $$('.size', sizesEl).forEach((b) => {
+      const on = b.dataset.size === size;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on || (!size && b === sizesEl.firstElementChild) ? 0 : -1;
+    });
+  }
+  function paintInBag() {
+    const lines = Bag.qtyOf(cur.id).map((x) => x.s + (x.q > 1 ? ' ×' + x.q : ''));
+    $('#pdInBag').textContent = lines.length ? 'Na sacola: ' + lines.join(', ') : '';
+  }
+  function open(id) {
+    cur = BY_ID.get(id);
+    if (!cur) return;
+    size = cur.sizes.length === 1 ? cur.sizes[0] : null;
+    $('#pdImg').src = ASSETS[cur.img];
+    $('#pdImg').alt = cur.alt;
+    $('#pdBadge').textContent = cur.badge;
+    $('#pdName').textContent = cur.name;
+    $('#pdPrice').textContent = priceLabel(cur);
+    $('#pdNote').textContent = priceNote(cur);
+    $('#pdDesc').textContent = cur.desc;
+    sizesEl.innerHTML = cur.sizes.map((s) => '<button class="size" role="radio" data-size="' + esc(s) + '">' + esc(s) + '</button>').join('');
+    sizesEl.classList.remove('is-error');
+    err.textContent = '';
+    status.hidden = true;
+    paintSizes();
+    paintInBag();
+    if (canModal) { dlg.showModal(); lockScroll(true); } else { dlg.setAttribute('open', ''); }
+  }
+  function select(s) { size = s; sizesEl.classList.remove('is-error'); err.textContent = ''; paintSizes(); }
+
+  sizesEl.addEventListener('click', (e) => { const b = e.target.closest('.size'); if (b) select(b.dataset.size); });
+  sizesEl.addEventListener('keydown', (e) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    const btns = $$('.size', sizesEl);
+    const i = Math.max(0, btns.indexOf(document.activeElement));
+    const next = btns[(i + keys[e.key] + btns.length) % btns.length];
+    select(next.dataset.size);
+    next.focus();
+  });
+  $('#pdAdd').addEventListener('click', () => {
+    if (!size) {
+      sizesEl.classList.add('is-error');
+      err.textContent = 'Escolha um tamanho para separar.';
+      const first = sizesEl.querySelector('.size'); if (first) first.focus();
+      return;
+    }
+    const res = Bag.add(cur.id, size);
+    if (res === 'max') { err.textContent = 'Limite de ' + CONFIG.maxQty + ' unidades por tamanho.'; return; }
+    dlg.close();
+    Drawer.open();
+  });
+  $('#pdAsk').addEventListener('click', () => {
+    const t = 'Oi, Segunda Casa! Vi no site: ' + cur.name + (size && size !== 'Único' ? ' (tamanho ' + size + ')' : '') + '. Qual o valor e tem disponível?';
+    contact(t).then((r) => renderStatus(status, r));
+  });
+  $('#pdClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (canModal) lockScroll(false); });
+  Bag.subscribe(() => { if (dlg.open && cur) paintInBag(); });
+  return { open };
+})();
+
+/* =========================================================
+   11. INTERAÇÕES GERAIS
+   ========================================================= */
+document.addEventListener('click', (e) => {
+  const openBtn = e.target.closest('[data-open]');
+  if (openBtn) { Product.open(openBtn.dataset.open); return; }
+  const quick = e.target.closest('[data-quick]');
+  if (quick) {
+    const p = BY_ID.get(quick.dataset.quick);
+    const res = Bag.add(p.id, quick.dataset.size);
+    if (res === 'max') { Toast.show('Limite de ' + CONFIG.maxQty + ' unidades por tamanho'); return; }
+    quick.classList.add('is-added');
+    setTimeout(() => quick.classList.remove('is-added'), 1100);
+    $$('[data-count]').forEach((c) => { c.classList.remove('is-bump'); void c.offsetWidth; c.classList.add('is-bump'); });
+    Toast.show('Separado: ' + p.name + ' · ' + quick.dataset.size, { label: 'Ver sacola', onAction: Drawer.open });
+    return;
+  }
+  if (e.target.closest('[data-open-bag]')) { Drawer.open(); return; }
+  const chat = e.target.closest('[data-chat]');
+  if (chat) {
+    contact('Oi, Segunda Casa! Vim pelo site.').then((r) => {
+      if (!r.opened) Toast.show('O navegador bloqueou a nova aba.', { label: 'Abrir ' + CHANNEL, onAction: () => openExternal(r.url) });
+    });
+  }
+});
+
+/* menu do celular */
+const Menu = (() => {
+  const btn = $('#menuBtn'), panel = $('#mnav');
+  function set(open) {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  btn.addEventListener('click', () => set(panel.hidden));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !e.target.closest('#hd')) set(false); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  return { set, isOpen: () => !panel.hidden, focus: () => btn.focus() };
+})();
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (Drawer.isOpen()) Drawer.close();
+  else if (Menu.isOpen()) { Menu.set(false); Menu.focus(); }
+});
+
+/* destaca no menu a seção visível */
+if ('IntersectionObserver' in window) {
+  const links = $$('.nav a[href^="#"]');
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      const a = byId.get(en.target.id);
+      if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+/* botão flutuante só aparece depois do banner (o banner já tem chamadas) */
+if ('IntersectionObserver' in window) {
+  const fab = $('#fab');
+  fab.classList.add('is-hidden');
+  new IntersectionObserver(([en]) => { fab.classList.toggle('is-hidden', en.isIntersecting); }, { threshold: 0.35 }).observe($('.hero'));
+}
+
+/* gancho para os testes automatizados */
+window.__sc = { Bag, CONFIG, CATALOG, orderText };
+})();
+</script>
+</body>
+</html>
